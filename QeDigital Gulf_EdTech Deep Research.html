@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QeDigital Gulf 2026 — EdTech Decision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0C0D10;
+    --ink-2: #14161B;
+    --ink-3: #1E2128;
+    --paper: #F1ECE2;
+    --paper-dim: #C9C2B4;
+    --muted: #868072;
+    --line: #2A2D35;
+    --amber: #E3B04B;
+    --amber-dim: #A07C28;
+    --rust: #C75A3B;
+    --green: #7BA05B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Geist', sans-serif;
+    font-weight: 400;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(227, 176, 75, 0.04), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(199, 90, 59, 0.03), transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .deck {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 4.5vh 5vw 90px;
+    display: none;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .slide::-webkit-scrollbar { width: 6px; }
+  .slide::-webkit-scrollbar-track { background: transparent; }
+  .slide::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .slide::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  .slide.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  /* ——— Shared elements ——— */
+  .slide-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3vh;
+  }
+
+  .slide-meta .tag {
+    color: var(--amber);
+  }
+
+  .eyebrow {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 18px;
+  }
+
+  .title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-variation-settings: 'opsz' 144, 'SOFT' 40;
+    font-size: clamp(32px, 4.2vw, 60px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+  }
+
+  .title em {
+    font-style: italic;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+    color: var(--amber);
+  }
+
+  .sub {
+    font-size: clamp(14px, 1.1vw, 18px);
+    color: var(--paper-dim);
+    line-height: 1.5;
+    max-width: 62ch;
+  }
+
+  /* ——— Navigation ——— */
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to top, var(--ink) 60%, transparent);
+    z-index: 10;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .nav-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 20px;
+    height: 2px;
+    background: var(--line);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    padding: 0;
+  }
+
+  .dot.active {
+    background: var(--amber);
+  }
+
+  .dot:hover {
+    background: var(--paper-dim);
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--paper-dim);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    padding: 8px 12px;
+    transition: color 0.2s;
+  }
+
+  .nav-btn:hover { color: var(--amber); }
+  .nav-btn:disabled { color: var(--line); cursor: default; }
+
+  /* ————— SLIDE 1: COVER ————— */
+  .s1 {
+    justify-content: space-between;
+  }
+
+  .s1-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .s1-stamp {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .s1-stamp strong {
+    color: var(--paper);
+    font-weight: 500;
+  }
+
+  .s1-center {
+    margin-top: 8vh;
+  }
+
+  .s1-question {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 24px;
+  }
+
+  .s1-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+    font-size: clamp(44px, 6.5vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    max-width: 16ch;
+  }
+
+  .s1-title em {
+    font-style: italic;
+    color: var(--amber);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  }
+
+  .s1-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 4vh;
+    border-top: 1px solid var(--line);
+  }
+
+  .s1-tools {
+    display: flex;
+    gap: 32px;
+  }
+
+  .s1-tool {
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--paper-dim);
+  }
+
+  .s1-tool::before {
+    content: "◇";
+    color: var(--amber);
+    margin-right: 8px;
+  }
+
+  /* ————— SLIDE 2: Why This Research ————— */
+  .s2-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3vh 4vw;
+    margin-top: 5vh;
+    flex: 1;
+  }
+
+  .tension {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    position: relative;
+  }
+
+  .tension-num {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .tension h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.15;
+    color: var(--paper);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .tension p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--paper-dim);
+  }
+
+  /* ————— SLIDE 3: Methodology ————— */
+  .s3-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 5vh;
+    flex: 1;
+  }
+
+  .tool-card {
+    border: 1px solid var(--line);
+    padding: 28px 26px;
+    display: flex;
+    flex-direction: column;
+    background: var(--ink-2);
+    position: relative;
+  }
+
+  .tool-card .diamond {
+    width: 20px;
+    height: 20px;
+    background: var(--amber);
+    transform: rotate(45deg);
+    margin-bottom: 24px;
+  }
+
+  .tool-card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 26px;
+    color: var(--paper);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .tool-card .role {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 20px;
+  }
+
+  .tool-card p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--paper-dim);
+    flex: 1;
+  }
+
+  .s3-footer {
+    margin-top: 3vh;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ————— SLIDES 4/5/6: Tool Verdicts ————— */
+  .verdict-body {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4vw;
+    margin-top: 4vh;
+    flex: 1;
+  }
+
+  .verdict-left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .verdict-quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.25;
+    color: var(--paper);
+    padding-left: 20px;
+    border-left: 2px solid var(--amber);
+    margin-bottom: 32px;
+    letter-spacing: -0.005em;
+  }
+
+  .verdict-picks h4 {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .pick {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .pick:last-child { border-bottom: 1px solid var(--line); }
+
+  .pick-rank {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--amber);
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .pick-body strong {
+    font-weight: 500;
+    color: var(--paper);
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .pick-body span {
+    font-size: 13px;
+    color: var(--paper-dim);
+    line-height: 1.5;
+  }
+
+  .verdict-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .verdict-badge {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    padding: 26px;
+  }
+
+  .verdict-badge .label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .verdict-badge .headline {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    line-height: 1.15;
+    color: var(--paper);
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+  }
+
+  .verdict-badge .detail {
+    font-size: 13px;
+    color: var(--paper-dim);
+    line-height: 1.55;
+  }
+
+  /* Score bars for ChatGPT slide */
+  .score-bars { margin-top: 20px; }
+  .score-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    align-items: center;
+  }
+  .score-label { color: var(--paper-dim); font-family: 'Geist Mono', monospace; letter-spacing: 0.05em; }
+  .score-value { color: var(--amber); font-family: 'Geist Mono', monospace; font-weight: 500; }
+  .score-track {
+    grid-column: 1 / -1;
+    height: 3px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .score-fill {
+    height: 100%;
+    background: var(--amber);
+  }
+  .score-fill.red { background: var(--rust); }
+
+  /* Meta policy callout for Gemini slide */
+  .policy-callout {
+    background: rgba(199, 90, 59, 0.08);
+    border: 1px solid rgba(199, 90, 59, 0.3);
+    padding: 20px;
+    margin-top: 20px;
+  }
+  .policy-callout .flag {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 10px;
+  }
+  .policy-callout .text {
+    font-size: 13px;
+    color: var(--paper);
+    line-height: 1.5;
+  }
+
+  /* ————— SLIDE 7: Agreement & Divergence ————— */
+  .s7-split {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 3vh;
+    margin-top: 4vh;
+    flex: 1;
+  }
+
+  .s7-section h3 {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .s7-section.agree h3 { color: var(--green); }
+  .s7-section.diff h3 { color: var(--rust); }
+
+  .s7-section.agree h3::before {
+    content: "▲ ";
+    color: var(--green);
+  }
+  .s7-section.diff h3::before {
+    content: "◆ ";
+    color: var(--rust);
+  }
+
+  .agree-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .agree-item {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+
+  .agree-item .k {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .agree-item .v {
+    font-size: 13px;
+    color: var(--paper);
+    line-height: 1.4;
+    font-weight: 500;
+  }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .diff-col {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+
+  .diff-col h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+
+  .diff-col p {
+    font-size: 13px;
+    color: var(--paper-dim);
+    line-height: 1.5;
+  }
+
+  /* ————— SLIDE 8: Focus Ranking ————— */
+  .s8-list {
+    margin-top: 3vh;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rank-row {
+    display: grid;
+    grid-template-columns: 60px 1.1fr 0.7fr 1.3fr 140px;
+    gap: 20px;
+    padding: 13px 20px;
+    align-items: center;
+    border-left: 3px solid transparent;
+    background: var(--ink-2);
+    transition: background 0.2s;
+  }
+
+  .rank-row.go { border-left-color: var(--green); }
+  .rank-row.selective { border-left-color: var(--amber); }
+  .rank-row.nogo { border-left-color: var(--rust); opacity: 0.75; }
+
+  .r-num {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    color: var(--amber);
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .r-name {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--paper);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
+  .r-verdict {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .rank-row.go .r-verdict { color: var(--green); }
+  .rank-row.selective .r-verdict { color: var(--amber); }
+  .rank-row.nogo .r-verdict { color: var(--rust); }
+
+  .r-why {
+    font-size: 12.5px;
+    color: var(--paper-dim);
+    line-height: 1.45;
+  }
+
+  .r-tools {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .r-tool-badge {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    padding: 3px 7px;
+    border: 1px solid var(--line);
+    color: var(--paper-dim);
+    text-transform: uppercase;
+  }
+
+  /* ————— SLIDE 9: Wedge Too Weak ————— */
+  .s9-wrap {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 5vh;
+    flex: 1;
+  }
+
+  .wedge-box {
+    border: 1px solid var(--line);
+    padding: 28px;
+    text-align: center;
+    background: var(--ink-2);
+  }
+
+  .wedge-box.old {
+    opacity: 0.55;
+  }
+
+  .wedge-box.old .lbl { color: var(--rust); }
+  .wedge-box.new .lbl { color: var(--green); }
+
+  .wedge-box .lbl {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .wedge-box h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--paper);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .wedge-box.old h3 {
+    text-decoration: line-through;
+    text-decoration-color: var(--rust);
+    text-decoration-thickness: 2px;
+  }
+
+  .wedge-box p {
+    font-size: 13px;
+    color: var(--paper-dim);
+    line-height: 1.5;
+  }
+
+  .arrow {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    color: var(--amber);
+    font-style: italic;
+  }
+
+  .s9-evidence {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-top: 3vh;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .ev {
+    text-align: left;
+  }
+
+  .ev .ev-k {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+
+  .ev .ev-v {
+    font-size: 12.5px;
+    color: var(--paper-dim);
+    line-height: 1.5;
+  }
+
+  /* ————— SLIDE 10: Final Recommendation ————— */
+  .s10 {
+    justify-content: center;
+  }
+
+  .s10-hero {
+    max-width: 90%;
+  }
+
+  .s10-stamp {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 24px;
+  }
+
+  .s10-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-variation-settings: 'opsz' 144, 'SOFT' 60;
+    font-size: clamp(40px, 5.2vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    max-width: 18ch;
+    color: var(--paper);
+  }
+
+  .s10-title em {
+    font-style: italic;
+    color: var(--amber);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  }
+
+  .s10-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 5vh;
+  }
+
+  .pillar {
+    border-top: 1px solid var(--amber);
+    padding-top: 18px;
+  }
+
+  .pillar-num {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-style: italic;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .pillar h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: var(--paper);
+    margin-bottom: 8px;
+    letter-spacing: -0.005em;
+    line-height: 1.15;
+  }
+
+  .pillar p {
+    font-size: 13px;
+    color: var(--paper-dim);
+    line-height: 1.5;
+  }
+
+  /* ————— SLIDE 11: 90-Day Plan ————— */
+  .s11-timeline {
+    margin-top: 5vh;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 32px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .phase-head .days {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--amber);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .phase-head .label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .phase-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .phase-body .action strong {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    color: var(--paper);
+    font-size: 15px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .phase-body .action p {
+    font-size: 12.5px;
+    color: var(--paper-dim);
+    line-height: 1.5;
+  }
+
+  .kill-callout {
+    margin-top: 12px;
+    padding: 16px 20px;
+    border: 1px dashed var(--rust);
+    background: rgba(199, 90, 59, 0.05);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .kill-callout .kill-k {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+
+  .kill-callout .kill-v {
+    font-size: 13px;
+    color: var(--paper);
+    line-height: 1.45;
+  }
+
+  /* ————— Restart button on final slide ————— */
+  .restart-wrap {
+    margin-top: 3vh;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .restart-caption {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+    font-size: 15px;
+    color: var(--paper-dim);
+  }
+
+  .restart-btn {
+    background: transparent;
+    border: 1px solid var(--amber);
+    color: var(--amber);
+    padding: 12px 26px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .restart-btn:hover {
+    background: var(--amber);
+    color: var(--ink);
+  }
+
+  .restart-btn .arr {
+    display: inline-block;
+    margin-right: 8px;
+    font-size: 13px;
+  }
+
+  /* ————— SLIDE 8 (NEW): Evidence Comparison ————— */
+  .s-evidence {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    margin-top: 4vh;
+    flex: 1;
+    align-content: start;
+  }
+
+  .s-evidence .ev-head {
+    display: contents;
+  }
+
+  .s-evidence .ev-head > div {
+    padding: 14px 4px 14px 0;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 2px solid var(--line);
+  }
+
+  .s-evidence .ev-head .top3 { color: var(--green); padding-left: 20px; }
+  .s-evidence .ev-head .edtech { color: var(--rust); padding-left: 20px; }
+
+  .s-evidence .ev-row { display: contents; }
+
+  .s-evidence .ev-row > div {
+    padding: 22px 4px 22px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .s-evidence .ev-row > div.ev-top3,
+  .s-evidence .ev-row > div.ev-ed { padding-left: 20px; }
+
+  .ev-metric {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--paper);
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+  }
+
+  .ev-metric small {
+    display: block;
+    font-family: 'Geist', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .ev-top3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--green);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .ev-ed {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--rust);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .s-evidence-footer {
+    margin-top: 3vh;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+    font-size: 17px;
+    color: var(--paper-dim);
+    line-height: 1.4;
+    max-width: 80ch;
+  }
+
+  /* Responsive clamp */
+  @media (max-width: 900px) {
+    .verdict-body, .s3-cards, .s8-list, .agree-grid, .diff-grid, .s10-pillars, .s9-wrap, .s9-evidence, .phase, .phase-body, .s2-grid, .s-evidence {
+      grid-template-columns: 1fr !important;
+    }
+    .s9-wrap .arrow { transform: rotate(90deg); text-align: center; }
+    .rank-row { grid-template-columns: 40px 1fr !important; }
+    .rank-row .r-verdict, .rank-row .r-why, .rank-row .r-tools { grid-column: 2; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ═══════════ SLIDE 1: COVER ═══════════ -->
+  <section class="slide s1 active" data-slide="1">
+    <div class="s1-top">
+      <div class="s1-stamp">
+        <strong>QeDigital Gulf</strong><br>
+        Strategic Research Brief<br>
+        2026 · Internal
+      </div>
+      <div class="s1-stamp" style="text-align: right;">
+        Prepared for Management<br>
+        <strong>Confidential</strong>
+      </div>
+    </div>
+
+    <div class="s1-center">
+      <div class="s1-question">The Question On The Table</div>
+      <h1 class="s1-title">Should QeDigital Gulf pursue <em>EdTech</em> in 2026?</h1>
+    </div>
+
+    <div class="s1-bottom">
+      <div class="s1-tools">
+        <div class="s1-tool">Claude</div>
+        <div class="s1-tool">ChatGPT</div>
+        <div class="s1-tool">Gemini</div>
+      </div>
+      <div class="s1-stamp" style="text-align: right;">Synthesis of 3<br>independent deep<br>research runs</div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SLIDE 2: Why This Research ═══════════ -->
+  <section class="slide" data-slide="2">
+    <div class="slide-meta">
+      <span>02 / 12 · Context</span>
+      <span class="tag">Why We Ran This Research</span>
+    </div>
+    <div class="eyebrow">The Decision On The Table</div>
+    <h2 class="title">Early EdTech outreach is generating interest. Before we scale it, <em>we need to make sure the signal is real</em>.</h2>
+
+    <div class="s2-grid">
+      <div class="tension">
+        <div class="tension-num">01 · The Signal Is Weak</div>
+        <h3>Meetings aren't the same as demand.</h3>
+        <p>Polite replies to cold outreach show curiosity, not commitment. None of the conversations so far have budget, urgency, or a reason to switch attached to them.</p>
+      </div>
+      <div class="tension">
+        <div class="tension-num">02 · We Have No Proof</div>
+        <h3>No EdTech case study to point to.</h3>
+        <p>No named school-group logo, no domain demo, no Arabic-tuned model. Buyers ask for proof by the second meeting — and right now we don't have any to show.</p>
+      </div>
+      <div class="tension">
+        <div class="tension-num">03 · The Team Cost Is Real</div>
+        <h3>Partner time spent here isn't spent elsewhere.</h3>
+        <p>Every hour chasing EdTech curiosity is an hour taken away from live, named, budget-confirmed opportunities in industries where we already win.</p>
+      </div>
+      <div class="tension">
+        <div class="tension-num">04 · Scaling Too Early Is Costly</div>
+        <h3>Validate direction before we invest.</h3>
+        <p>If we build an outbound engine, hire, and stand up assets around the wrong wedge, we commit 2026 capacity to a bet we haven't yet tested. That's the most expensive mistake we can make.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SLIDE 3: Methodology ═══════════ -->
+  <section class="slide" data-slide="3">
+    <div class="slide-meta">
+      <span>03 / 12 · Method</span>
+      <span class="tag">How We Tested The Decision</span>
+    </div>
+    <div class="eyebrow">Three Independent Lenses, One Question</div>
+    <h2 class="title">We ran the same strategic question through <em>three independent research tools</em> — in parallel.</h2>
+
+    <div class="s3-cards">
+      <div class="tool-card">
+        <div class="diamond"></div>
+        <h3>Claude</h3>
+        <div class="role">Commercial Strategist</div>
+        <p>Tactical depth. Named accounts, revenue ranges, specific GTM plays, and quantified proof points pulled from our own case library.</p>
+      </div>
+      <div class="tool-card">
+        <div class="diamond"></div>
+        <h3>ChatGPT</h3>
+        <div class="role">Portfolio Advisor</div>
+        <p>Balanced view on the commercial model and the quality of our current signal. Leaned into hybrid product-plus-services framing and buyer psychology.</p>
+      </div>
+      <div class="tool-card">
+        <div class="diamond"></div>
+        <h3>Gemini</h3>
+        <div class="role">Market Analyst</div>
+        <p>Industry and regulatory evidence. Flagged Meta's January 2026 WhatsApp AI policy — a decisive external constraint on our current wedge.</p>
+      </div>
+    </div>
+
+    <div class="s3-footer">Why three tools instead of one: parallel analysis removes single-source bias. When all three land on the same answer, we can trust the signal.</div>
+  </section>
+
+  <!-- ═══════════ SLIDE 4: Claude's Verdict ═══════════ -->
+  <section class="slide" data-slide="4">
+    <div class="slide-meta">
+      <span>04 / 12 · Tool 1 of 3</span>
+      <span class="tag">Claude's Verdict</span>
+    </div>
+    <div class="eyebrow">Claude — Commercial Strategist</div>
+    <h2 class="title">"EdTech is a trap. <em>Double down on what already works</em>."</h2>
+
+    <div class="verdict-body">
+      <div class="verdict-left">
+        <div class="verdict-quote">Polite replies are not budget. If we lead the year with EdTech, the realistic outcome is close to zero closed deals — while our strongest pipelines sit unattended.</div>
+        <div class="verdict-picks">
+          <h4>Top 3 Industries To Prioritize</h4>
+          <div class="pick">
+            <div class="pick-rank">1</div>
+            <div class="pick-body"><strong>Real Estate & PropTech</strong><span>AED 917B in Dubai transactions in 2025. Arenco and Unified are live references. KSA's new foreign-ownership law (Jan 2026) forces every developer to modernize.</span></div>
+          </div>
+          <div class="pick">
+            <div class="pick-rank">2</div>
+            <div class="pick-body"><strong>Hospitality</strong><span>Our +14% RevPAR case is rare in the region. Rotana's CEO publicly named revenue intelligence as a strategic priority. KSA hotel pipeline is exploding.</span></div>
+          </div>
+          <div class="pick">
+            <div class="pick-rank">3</div>
+            <div class="pick-body"><strong>Automotive / Mobility</strong><span>We already have the Mercedes credential and a 20% fleet downtime case. Al-Futtaim's SAP migration creates adjacent AI work across the next two years.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="verdict-right">
+        <div class="verdict-badge">
+          <div class="label">What This Means In Revenue</div>
+          <div class="headline">$6M–$14M of new ACV is realistic from the top 3 in 2026.</div>
+          <div class="detail">Versus an EdTech-led motion benchmarking at $0–$1.5M for the same partner effort. Claude's call: close the EdTech push within 30 days and redirect the team.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SLIDE 5: ChatGPT's Verdict ═══════════ -->
+  <section class="slide" data-slide="5">
+    <div class="slide-meta">
+      <span>05 / 12 · Tool 2 of 3</span>
+      <span class="tag">ChatGPT's Verdict</span>
+    </div>
+    <div class="eyebrow">ChatGPT — Portfolio Advisor</div>
+    <h2 class="title">"No pivot. <em>Productize what we already sell.</em>"</h2>
+
+    <div class="verdict-body">
+      <div class="verdict-left">
+        <div class="verdict-quote">We don't have an EdTech strategy yet — we have a list, a script, some replies, and a few meetings. That isn't the same thing.</div>
+        <div class="verdict-picks">
+          <h4>Weighted Industry Scores (100-point scale)</h4>
+          <div class="score-bars">
+            <div class="score-row"><span class="score-label">Hospitality</span><span class="score-value">89</span>
+              <div class="score-track"><div class="score-fill" style="width: 89%"></div></div>
+            </div>
+            <div class="score-row"><span class="score-label">Real Estate</span><span class="score-value">87</span>
+              <div class="score-track"><div class="score-fill" style="width: 87%"></div></div>
+            </div>
+            <div class="score-row"><span class="score-label">Mobility / Automotive</span><span class="score-value">82</span>
+              <div class="score-track"><div class="score-fill" style="width: 82%"></div></div>
+            </div>
+            <div class="score-row"><span class="score-label">Healthcare</span><span class="score-value">78</span>
+              <div class="score-track"><div class="score-fill" style="width: 78%"></div></div>
+            </div>
+            <div class="score-row"><span class="score-label" style="color: var(--rust)">EdTech</span><span class="score-value" style="color: var(--rust)">43</span>
+              <div class="score-track"><div class="score-fill red" style="width: 43%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="verdict-right">
+        <div class="verdict-badge">
+          <div class="label">What This Means For How We Sell</div>
+          <div class="headline">Package what we already do, then layer services on top.</div>
+          <div class="detail">Pure consulting commoditizes too easily. Pure software is premature. The right model is a packaged vertical solution, sold alongside integration and managed-analytics services. And we lead with the business problem — never with "we build chatbots."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SLIDE 6: Gemini's Verdict ═══════════ -->
+  <section class="slide" data-slide="6">
+    <div class="slide-meta">
+      <span>06 / 12 · Tool 3 of 3</span>
+      <span class="tag">Gemini's Verdict</span>
+    </div>
+    <div class="eyebrow">Gemini — Market Analyst</div>
+    <h2 class="title">"Definitive no-go on EdTech. <em>Commercialize the IP we already have.</em>"</h2>
+
+    <div class="verdict-body">
+      <div class="verdict-left">
+        <div class="verdict-quote">Chasing EdTech now is a step backward. Enterprise value comes from deepening what already works — not pivoting into unfamiliar sectors with commoditized offers.</div>
+        <div class="verdict-picks">
+          <h4>Top 3 Industries To Prioritize</h4>
+          <div class="pick">
+            <div class="pick-rank">1</div>
+            <div class="pick-body"><strong>Real Estate & PropTech</strong><span>Overwhelming inquiry volume in Dubai and KSA creates urgent demand for AI lead scoring and revenue intelligence — exactly our strengths.</span></div>
+          </div>
+          <div class="pick">
+            <div class="pick-rank">2</div>
+            <div class="pick-body"><strong>Hospitality & Tourism</strong><span>Our +14% RevPAR proof point and CXO Dashboard case (40% faster decisions) give us a credibility edge few competitors have.</span></div>
+          </div>
+          <div class="pick">
+            <div class="pick-rank">3</div>
+            <div class="pick-body"><strong>Construction & Heavy Mobility</strong><span>Our 20% downtime reduction case fits a global $50B+ ConTech AI wave. Predictive asset intelligence is directly sellable.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="verdict-right">
+        <div class="verdict-badge">
+          <div class="label">A Signal The Other Tools Weighted Less</div>
+          <div class="headline">The chatbot wedge is being regulated out of the market.</div>
+          <div class="detail">Gemini surfaced an external shift the others underweighted — a hard constraint on our current go-to-market motion that reshapes what we can even sell on WhatsApp.</div>
+          <div class="policy-callout">
+            <div class="flag">⚑ Meta Policy · Effective 15 Jan 2026</div>
+            <div class="text">General-purpose AI assistants are banned on WhatsApp Business API. Only structured, narrow-purpose automations remain allowed.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SLIDE 7: Agreement & Divergence ═══════════ -->
+  <section class="slide" data-slide="7">
+    <div class="slide-meta">
+      <span>07 / 12 · Synthesis</span>
+      <span class="tag">Cross-Tool Comparison</span>
+    </div>
+    <div class="eyebrow">What All 3 Tools Agreed On — And Where They Differed</div>
+    <h2 class="title">All three tools converge on the same answer. <em>The differences are in emphasis, not direction.</em></h2>
+
+    <div class="s7-split">
+      <div class="s7-section agree">
+        <h3>Where All Three Agreed</h3>
+        <div class="agree-grid">
+          <div class="agree-item"><div class="k">A</div><div class="v">EdTech is not the right bet for 2026</div></div>
+          <div class="agree-item"><div class="k">B</div><div class="v">Real Estate and Hospitality are the top two picks</div></div>
+          <div class="agree-item"><div class="k">C</div><div class="v">Mobility / Automotive is the third priority</div></div>
+          <div class="agree-item"><div class="k">D</div><div class="v">Generic chatbot / WhatsApp is now a commoditized trap</div></div>
+          <div class="agree-item"><div class="k">E</div><div class="v">We should reposition around Agentic AI and decision intelligence</div></div>
+        </div>
+      </div>
+
+      <div class="s7-section diff">
+        <h3>Where The Lenses Differed</h3>
+        <div class="diff-grid">
+          <div class="diff-col">
+            <h4>Claude</h4>
+            <p>Most tactical of the three. Gave us named accounts, revenue ranges ($6–14M), and concrete 90-day plays. Ranked Construction as its #4.</p>
+          </div>
+          <div class="diff-col">
+            <h4>ChatGPT</h4>
+            <p>Most balanced on how we should actually sell — a hybrid productized-plus-services model. Ranked Healthcare as a selective #4.</p>
+          </div>
+          <div class="diff-col">
+            <h4>Gemini</h4>
+            <p>Strongest on regulation. Weighted Meta's January 2026 WhatsApp policy as a market-changing constraint on our current wedge.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SLIDE 8 (NEW): Evidence Behind The Ranking ═══════════ -->
+  <section class="slide" data-slide="8">
+    <div class="slide-meta">
+      <span>08 / 12 · Evidence</span>
+      <span class="tag">Data Behind The Call</span>
+    </div>
+    <div class="eyebrow">The Evidence Behind The Ranking</div>
+    <h2 class="title">On every measure that matters, <em>the gap is wide</em>.</h2>
+
+    <div class="s-evidence">
+      <div class="ev-head">
+        <div>Metric</div>
+        <div class="top3">▲ Top 3 Verticals</div>
+        <div class="edtech">✕ EdTech</div>
+      </div>
+      <div class="ev-row">
+        <div class="ev-metric">Existing case studies<small>Proof buyers ask for by the second meeting</small></div>
+        <div class="ev-top3">Multiple named references</div>
+        <div class="ev-ed">None</div>
+      </div>
+      <div class="ev-row">
+        <div class="ev-metric">Typical enterprise sales cycle<small>How long a deal actually takes to close</small></div>
+        <div class="ev-top3">2 – 6 months</div>
+        <div class="ev-ed">9 – 18 months</div>
+      </div>
+      <div class="ev-row">
+        <div class="ev-metric">Live 2026 buyer signals<small>Public commitments we can walk into</small></div>
+        <div class="ev-top3">CEO / CDO-level commitments</div>
+        <div class="ev-ed">Incumbents locked in (Alef to 2033)</div>
+      </div>
+      <div class="ev-row">
+        <div class="ev-metric">Realistic 2026 new ACV<small>Revenue we can reasonably expect to book</small></div>
+        <div class="ev-top3">$6M – $14M</div>
+        <div class="ev-ed">$0 – $1.5M</div>
+      </div>
+    </div>
+
+    <div class="s-evidence-footer">This isn't about EdTech being a bad market. It's about us not yet having the right to win there.</div>
+  </section>
+
+  <!-- ═══════════ SLIDE 9: Focus Ranking ═══════════ -->
+  <section class="slide" data-slide="9">
+    <div class="slide-meta">
+      <span>09 / 12 · Prioritization</span>
+      <span class="tag">Consolidated Ranking</span>
+    </div>
+    <div class="eyebrow">Where QeDigital Should Focus In 2026</div>
+    <h2 class="title">Blending all three tools into <em>one view</em> — so we can make one clear decision.</h2>
+
+    <div class="s8-list">
+      <div class="rank-row go">
+        <div class="r-num">1</div>
+        <div class="r-name">Real Estate & PropTech</div>
+        <div class="r-verdict">▲ Go Hard</div>
+        <div class="r-why">Existing references, massive inquiry volume, regulatory push forcing digitization, direct fit for our Revenue Intelligence and CXO Dashboard.</div>
+        <div class="r-tools"><span class="r-tool-badge">C</span><span class="r-tool-badge">G</span><span class="r-tool-badge">P</span></div>
+      </div>
+      <div class="rank-row go">
+        <div class="r-num">2</div>
+        <div class="r-name">Hospitality & Tourism</div>
+        <div class="r-verdict">▲ Go Hard</div>
+        <div class="r-why">Our +14% RevPAR proof point, active CEO-level demand signals, and clean fit with Dynamic Pricing and Revenue Intelligence.</div>
+        <div class="r-tools"><span class="r-tool-badge">C</span><span class="r-tool-badge">G</span><span class="r-tool-badge">P</span></div>
+      </div>
+      <div class="rank-row go">
+        <div class="r-num">3</div>
+        <div class="r-name">Automotive / Mobility / Fleet</div>
+        <div class="r-verdict">▲ Go Hard</div>
+        <div class="r-why">Mercedes credential, our 20% fleet downtime reduction case, and the Al-Futtaim SAP migration all open clear, ROI-led conversations.</div>
+        <div class="r-tools"><span class="r-tool-badge">C</span><span class="r-tool-badge">G</span><span class="r-tool-badge">P</span></div>
+      </div>
+      <div class="rank-row selective">
+        <div class="r-num">4</div>
+        <div class="r-name">Construction · Healthcare · FMCG</div>
+        <div class="r-verdict">◆ Selective / Opportunistic</div>
+        <div class="r-why">Real markets, but the tools disagreed on priority. Pursue only through existing relationships — not as a dedicated outbound motion.</div>
+        <div class="r-tools"><span class="r-tool-badge">C</span><span class="r-tool-badge">P</span></div>
+      </div>
+      <div class="rank-row nogo">
+        <div class="r-num">5</div>
+        <div class="r-name">EdTech</div>
+        <div class="r-verdict">✕ No-Go For 2026</div>
+        <div class="r-why">No proof, long sales cycles, incumbents locked in, fragmented buyers. Revisit in 2027 only if an existing client asks.</div>
+        <div class="r-tools"><span class="r-tool-badge">C</span><span class="r-tool-badge">G</span><span class="r-tool-badge">P</span></div>
+      </div>
+      <div class="rank-row nogo">
+        <div class="r-num">6</div>
+        <div class="r-name">BFSI Core · Government · Energy</div>
+        <div class="r-verdict">✕ No-Go</div>
+        <div class="r-why">Deeply locked in by Accenture, TCS, Presight, AIQ and others. A realistic entry would take 18–36 months without new proof.</div>
+        <div class="r-tools"><span class="r-tool-badge">C</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SLIDE 10: Wedge Too Weak ═══════════ -->
+  <section class="slide" data-slide="10">
+    <div class="slide-meta">
+      <span>10 / 12 · Offering</span>
+      <span class="tag">Repositioning Our Offer</span>
+    </div>
+    <div class="eyebrow">Why The Current Wedge Is Too Weak</div>
+    <h2 class="title">Chatbots are easy to describe — but they're <em>no longer a defensible product</em> in 2026.</h2>
+
+    <div class="s9-wrap">
+      <div class="wedge-box old">
+        <div class="lbl">How We Sell Today</div>
+        <h3>"We build chatbots and WhatsApp automation"</h3>
+        <p>Hundreds of vendors sell the same thing. Pricing has collapsed. Buyers can't tell us apart, and the work locks us into a $5K–$20K annual bracket.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="wedge-box new">
+        <div class="lbl">How We Should Sell In 2026</div>
+        <h3>"We build Agentic AI workflows with guaranteed outcomes"</h3>
+        <p>We get paid per business outcome. The conversation sits inside a larger decision-intelligence platform. It's the last mile of the product — not the headline.</p>
+      </div>
+    </div>
+
+    <div class="s9-evidence">
+      <div class="ev">
+        <div class="ev-k">Gartner · 2025</div>
+        <div class="ev-v">Roughly 8 conversational AI vendors were dropped from the Magic Quadrant in a single consolidation. Core chatbot builders are officially labeled commoditized.</div>
+      </div>
+      <div class="ev">
+        <div class="ev-k">Meta · January 2026</div>
+        <div class="ev-v">General-purpose AI assistants have been banned on the WhatsApp Business API. The channel where we'd planned to lead is now structurally restricted.</div>
+      </div>
+      <div class="ev">
+        <div class="ev-k">Deloitte · 2026</div>
+        <div class="ev-v">Enterprise Agentic AI is delivering 171% ROI — about three times traditional automation. Gartner projects 40% of enterprise apps will embed AI agents by end of 2026.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SLIDE 11: Final Recommendation ═══════════ -->
+  <section class="slide s10" data-slide="11">
+    <div class="slide-meta">
+      <span>11 / 12 · Verdict</span>
+      <span class="tag">Our Recommendation</span>
+    </div>
+    <div class="s10-hero">
+      <div class="s10-stamp">⚑ Our Final Call, After Reading All Three Reports</div>
+      <h2 class="s10-title">Recommendation: <em>Do not pivot to EdTech</em> in 2026.</h2>
+    </div>
+
+    <div class="s10-pillars">
+      <div class="pillar">
+        <div class="pillar-num">i</div>
+        <h4>Close the EdTech outreach within 30 days.</h4>
+        <p>Only keep it running if an existing client who owns a school group specifically asks us for help. Otherwise, we revisit EdTech as a 2027 question.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">ii</div>
+        <h4>Double down on Real Estate, Hospitality, and Mobility.</h4>
+        <p>Split 60/40 between Real Estate and Hospitality as our two primary tracks. Run Mobility as the third, powered by the case studies we already own.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">iii</div>
+        <h4>Shift our positioning from "chatbot vendor" to "Agentic AI partner."</h4>
+        <p>Price on business outcomes, not per-seat software. Lead every conversation with the business problem — and let the bot be the last thing we show, not the first.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SLIDE 12: 90-Day Plan ═══════════ -->
+  <section class="slide" data-slide="12">
+    <div class="slide-meta">
+      <span>12 / 12 · Execution</span>
+      <span class="tag">What We Do Next</span>
+    </div>
+    <div class="eyebrow">The First 90 Days</div>
+    <h2 class="title">Turning this into <em>movement this quarter</em>.</h2>
+
+    <div class="s11-timeline">
+      <div class="phase">
+        <div class="phase-head">
+          <div class="days">Days 1–30</div>
+          <div class="label">Halt & Reset</div>
+        </div>
+        <div class="phase-body">
+          <div class="action"><strong>Stop EdTech cold outreach.</strong><p>Redirect our SDR team, and rewrite outreach around business metrics our buyers actually care about.</p></div>
+          <div class="action"><strong>Build three vertical demos.</strong><p>One demo each for Real Estate, Hospitality, and Mobility — using the case data we already have in hand.</p></div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head">
+          <div class="days">Days 31–60</div>
+          <div class="label">Test & Validate</div>
+        </div>
+        <div class="phase-body">
+          <div class="action"><strong>Launch paid diagnostics.</strong><p>$25K–$80K engagements over 4–8 weeks. Target three signed engagements in each priority vertical.</p></div>
+          <div class="action"><strong>Run named-account outreach.</strong><p>50 named accounts per vertical, multi-threaded into both the business owner and the tech buyer.</p></div>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head">
+          <div class="days">Days 61–90</div>
+          <div class="label">Convert & Prove</div>
+        </div>
+        <div class="phase-body">
+          <div class="action"><strong>Deliver and publish results.</strong><p>Convert at least two diagnostics into expansion engagements. Publish quantified case studies we can use as references.</p></div>
+          <div class="action"><strong>Upgrade our positioning.</strong><p>Rebuild the website, sales deck, and thought leadership around the Agentic AI story — not chatbots.</p></div>
+        </div>
+      </div>
+
+      <div class="kill-callout">
+        <div class="kill-k">Kill Criteria</div>
+        <div class="kill-v">If by day 90 we have fewer than three qualified opportunities per vertical and zero paid engagements signed, we revisit the thesis. If any EdTech test yields no paid pilot, we close the experiment permanently.</div>
+      </div>
+
+      <div class="restart-wrap">
+        <div class="restart-caption">End of deck — thank you.</div>
+        <button class="restart-btn" id="restart"><span class="arr">↻</span>Back to Start</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav class="nav">
+  <button class="nav-btn" id="prev">← Prev</button>
+  <div class="nav-dots" id="dots"></div>
+  <button class="nav-btn" id="next">Next →</button>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const dotsWrap = document.getElementById('dots');
+  slides.forEach((_, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'dot' + (i === 0 ? ' active' : '');
+    btn.setAttribute('aria-label', `Slide ${i + 1}`);
+    btn.addEventListener('click', () => go(i));
+    dotsWrap.appendChild(btn);
+  });
+
+  const dots = document.querySelectorAll('.dot');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+
+  function go(i) {
+    if (i < 0 || i >= total) return;
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = i;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    prev.disabled = current === 0;
+    next.disabled = current === total - 1;
+  }
+
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+
+  const restart = document.getElementById('restart');
+  if (restart) restart.addEventListener('click', () => go(0));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(total - 1);
+  });
+
+  go(0);
+</script>
+
+</body>
+</html>
